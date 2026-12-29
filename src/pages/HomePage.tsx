@@ -147,6 +147,8 @@ export const HomePage: React.FC = () => {
           <img
             src={currentSlide.imageUrl}
             alt={currentSlide.headline}
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-64 sm:h-80 lg:h-full object-cover object-center transition-opacity duration-500"
           />
         </div>
@@ -284,6 +286,8 @@ export const HomePage: React.FC = () => {
                   <img
                     src={product.images[0]?.imageUrl || '/images/solid-blocks.jpg'}
                     alt={product.name}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                   />
                   <span className="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-brand-navy/85 text-brand-yellow text-[9px] font-bold uppercase opacity-0 group-hover:opacity-100 transition">
