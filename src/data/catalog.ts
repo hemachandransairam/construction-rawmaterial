@@ -42,7 +42,7 @@ export const DEFAULT_COMPANY_SETTINGS: CompanySettings = {
 export const INITIAL_HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-1',
-    badge: 'Sakthi Murugan • Cement, Concrete & Solid Blocks',
+    badge: 'Sakthi Murugan • Cement, Concrete & Paver Blocks',
     headline: 'Build Stronger. Live Better.',
     description:
       'Quality construction materials for stronger foundations and better buildings.',

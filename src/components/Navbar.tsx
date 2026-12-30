@@ -41,7 +41,7 @@ export const Navbar: React.FC = () => {
                 {companySettings.name}
               </div>
               <div className="text-[10px] font-bold tracking-wider uppercase text-brand-blue hidden sm:block">
-                Cement, Concrete &amp; Solid Blocks
+                Cement, Concrete &amp; Paver Blocks
               </div>
             </div>
           </Link>
