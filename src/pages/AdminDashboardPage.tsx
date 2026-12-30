@@ -414,7 +414,7 @@ export const AdminDashboardPage: React.FC = () => {
                     {editingProduct.variants.map((v, idx) => (
                       <div
                         key={v.id}
-                        className="grid grid-cols-1 sm:grid-cols-4 gap-2 bg-slate-50 p-3 rounded-xl"
+                        className="grid grid-cols-1 sm:grid-cols-5 gap-2 bg-slate-50 p-3 rounded-xl"
                       >
                         <input
                           value={v.name}
@@ -457,6 +457,16 @@ export const AdminDashboardPage: React.FC = () => {
                             setEditingProduct({ ...editingProduct, variants: next });
                           }}
                           placeholder="Stock"
+                          className="px-3 py-1.5 rounded-lg border border-slate-200 text-xs"
+                        />
+                        <input
+                          value={v.imageUrl || ''}
+                          onChange={(e) => {
+                            const next = [...editingProduct.variants];
+                            next[idx] = { ...v, imageUrl: e.target.value };
+                            setEditingProduct({ ...editingProduct, variants: next });
+                          }}
+                          placeholder="Size Image URL"
                           className="px-3 py-1.5 rounded-lg border border-slate-200 text-xs"
                         />
                       </div>

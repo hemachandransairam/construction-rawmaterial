@@ -6,7 +6,6 @@ import {
   ShoppingCart,
   User,
   ShieldCheck,
-  Boxes,
   ArrowRight,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
@@ -32,9 +31,11 @@ export const Navbar: React.FC = () => {
         <div className="flex items-center justify-between h-20 gap-4">
           {/* Logo & Brand */}
           <Link to="/" className="flex items-center gap-3 group shrink-0">
-            <div className="w-10 h-10 rounded-lg bg-brand-blue flex items-center justify-center shadow-sm group-hover:bg-brand-blue-dark transition">
-              <Boxes className="w-6 h-6 text-brand-yellow" />
-            </div>
+            <img
+              src="/images/logo.png"
+              alt={`${companySettings.name} Logo`}
+              className="w-11 h-11 object-contain rounded-lg bg-white shrink-0 transition-transform group-hover:scale-105"
+            />
             <div className="leading-tight">
               <div className="font-display font-extrabold text-xl text-brand-navy tracking-tight uppercase">
                 {companySettings.name}

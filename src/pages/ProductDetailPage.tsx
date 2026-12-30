@@ -29,6 +29,7 @@ export const ProductDetailPage: React.FC = () => {
       setSelectedVariantId(product.variants[0]?.id);
       setQuantity(product.minOrderQty || 1);
       setSelectedImageIdx(0);
+      setManualImageOverride(null);
     }
   }, [product]);
 
@@ -56,6 +57,13 @@ export const ProductDetailPage: React.FC = () => {
   const dimensions = activeVariant ? activeVariant.dimensions : product.dimensions;
   const stock = activeVariant ? activeVariant.stockQuantity : product.stockQuantity;
   const totalAmount = unitPrice * quantity;
+  const [manualImageOverride, setManualImageOverride] = useState<string | null>(null);
+
+  const displayImage =
+    manualImageOverride ||
+    activeVariant?.imageUrl ||
+    product.images[selectedImageIdx]?.imageUrl ||
+    '/images/solid-blocks.jpg';
 
   const relatedProducts = products
     .filter((p) => p.id !== product.id)
@@ -86,21 +94,29 @@ export const ProductDetailPage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             {/* Gallery */}
             <div className="lg:col-span-6 space-y-4">
-              <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-slate-50 border border-slate-200">
+              <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-slate-50 border border-slate-200 relative">
                 <img
-                  src={product.images[selectedImageIdx]?.imageUrl || '/images/solid-blocks.jpg'}
-                  alt={product.name}
-                  className="w-full h-full object-cover"
+                  src={displayImage}
+                  alt={activeVariant ? `${product.name} - ${activeVariant.name}` : product.name}
+                  className="w-full h-full object-cover transition-all duration-300"
                 />
+                {activeVariant && (
+                  <span className="absolute bottom-3 left-3 px-3 py-1 rounded-lg bg-brand-navy/85 backdrop-blur text-brand-yellow text-xs font-bold">
+                    {activeVariant.dimensions}
+                  </span>
+                )}
               </div>
               {product.images.length > 1 && (
                 <div className="flex gap-3 overflow-x-auto">
                   {product.images.map((img, idx) => (
                     <button
                       key={img.id}
-                      onClick={() => setSelectedImageIdx(idx)}
+                      onClick={() => {
+                        setSelectedImageIdx(idx);
+                        setManualImageOverride(img.imageUrl);
+                      }}
                       className={`w-20 h-16 rounded-xl overflow-hidden border-2 transition ${
-                        idx === selectedImageIdx ? 'border-brand-blue' : 'border-slate-200'
+                        displayImage === img.imageUrl ? 'border-brand-blue' : 'border-slate-200'
                       }`}
                     >
                       <img src={img.imageUrl} alt={img.altText} className="w-full h-full object-cover" />
@@ -144,7 +160,10 @@ export const ProductDetailPage: React.FC = () => {
                     {product.variants.map((variant) => (
                       <button
                         key={variant.id}
-                        onClick={() => setSelectedVariantId(variant.id)}
+                        onClick={() => {
+                          setSelectedVariantId(variant.id);
+                          setManualImageOverride(null);
+                        }}
                         className={`p-3 rounded-xl border text-left transition ${
                           selectedVariantId === variant.id
                             ? 'border-brand-blue bg-brand-sky-soft/40 ring-2 ring-brand-blue/20'

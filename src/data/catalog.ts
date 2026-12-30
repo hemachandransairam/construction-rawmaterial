@@ -13,14 +13,15 @@ export const DEFAULT_COMPANY_SETTINGS: CompanySettings = {
   fullName: 'Sakthi Murugan Cement, Concrete and Solid Blocks',
   tagline: 'Build Stronger... Live Better...',
   brandStatement: 'Your Trusted Construction Partner',
-  phone: '+91 63812 62130',
-  secondaryPhone: '8072599605',
-  whatsapp: '916381262130',
+  phone: '+91 8072599605',
+  secondaryPhone: '63812 62130',
+  whatsapp: '918072599605',
   email: 'contact@sakthimurugan.com',
   address: '397/9 PIMS Road, Ganapathichettikulam, Kizhputhupattu',
   city: 'Puducherry / Tamil Nadu, India',
   gstNumber: '33DNXPN6550D1ZN',
-  mapsUrl: 'https://maps.google.com',
+  mapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=397%2F9+PIMS+Road%2C+Ganapathichettikulam%2C+Kizhputhupattu%2C+Puducherry',
   aboutStory:
     'Sakthi Murugan is a growing construction materials startup focused on supplying reliable cement, solid concrete blocks, AAC blocks, manufactured sand, aggregates, steel, compound wall slabs, and RCC rings for individual home builders, contractors, and construction businesses.',
   vision:
@@ -240,6 +241,14 @@ export const INITIAL_CATEGORIES: Category[] = [
     imageUrl: '/images/rcc-rings.jpg',
     sortOrder: 9,
   },
+  {
+    id: 'cat-exhaust-fan',
+    name: 'Exhaust Fan',
+    slug: 'exhaust-fan',
+    description: 'Precast concrete exhaust fan ventilation units for kitchen, bath, and industrial walls.',
+    imageUrl: '/images/exhaust-fan-1.jpg',
+    sortOrder: 10,
+  },
 ];
 
 export const INITIAL_DELIVERY_RULES: DeliveryRule[] = [
@@ -295,8 +304,8 @@ export const INITIAL_PRODUCTS: Product[] = [
       { id: 'img-cement-1', productId: 'prod-cement', imageUrl: '/images/cement.jpg', altText: 'Stacked Cement Bags', sortOrder: 1 },
     ],
     variants: [
-      { id: 'var-cement-ppc', productId: 'prod-cement', name: 'PPC (50 kg Bag)', dimensions: '50 kg', measurementUnit: 'bag', price: 0, stockQuantity: 600, isAvailable: true },
-      { id: 'var-cement-opc53', productId: 'prod-cement', name: 'OPC 53 Grade (50 kg Bag)', dimensions: '50 kg', measurementUnit: 'bag', price: 0, stockQuantity: 400, isAvailable: true },
+      { id: 'var-cement-ppc', productId: 'prod-cement', name: 'PPC (50 kg Bag)', dimensions: '50 kg', measurementUnit: 'bag', price: 0, stockQuantity: 600, isAvailable: true, imageUrl: '/images/cement.jpg' },
+      { id: 'var-cement-opc53', productId: 'prod-cement', name: 'OPC 53 Grade (50 kg Bag)', dimensions: '50 kg', measurementUnit: 'bag', price: 0, stockQuantity: 400, isAvailable: true, imageUrl: '/images/cement.jpg' },
     ],
   },
   {
@@ -310,11 +319,11 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Angular, clean-crushed grey granite aggregate ensuring strong interlocking in concrete mixes for slabs, beams, columns, and pathways.',
     specifications: {
       Material: 'Crushed Grey Granite',
-      'Sizes Available': '12mm, 20mm, 40mm',
+      'Sizes Available': '6mm, 12mm, 20mm, 40mm',
       'Supply Unit': 'Per Unit (100 CFT) / Tonne',
       Application: 'RCC Concrete, Flooring, Sub-base',
     },
-    dimensions: '20mm Standard',
+    dimensions: '6mm – 40mm',
     measurementUnit: 'unit',
     basePrice: 0,
     stockQuantity: 250,
@@ -325,9 +334,11 @@ export const INITIAL_PRODUCTS: Product[] = [
       { id: 'img-jelly-1', productId: 'prod-jelly', imageUrl: '/images/jelly.jpg', altText: '20mm Grey Aggregate Jelly', sortOrder: 1 },
     ],
     variants: [
-      { id: 'var-jelly-20-unit', productId: 'prod-jelly', name: '20mm Aggregate (Per Unit)', dimensions: '20mm', measurementUnit: 'unit', price: 0, stockQuantity: 150, isAvailable: true },
-      { id: 'var-jelly-12-unit', productId: 'prod-jelly', name: '12mm Aggregate (Per Unit)', dimensions: '12mm', measurementUnit: 'unit', price: 0, stockQuantity: 100, isAvailable: true },
-      { id: 'var-jelly-20-tonne', productId: 'prod-jelly', name: '20mm Aggregate (Per Tonne)', dimensions: '20mm', measurementUnit: 'tonne', price: 0, stockQuantity: 200, isAvailable: true },
+      { id: 'var-jelly-6-unit', productId: 'prod-jelly', name: '6mm Aggregate / Baby Jelly (Per Unit)', dimensions: '6mm', measurementUnit: 'unit', price: 0, stockQuantity: 100, isAvailable: true, imageUrl: '/images/jelly-6mm.jpg' },
+      { id: 'var-jelly-12-unit', productId: 'prod-jelly', name: '12mm Aggregate (Per Unit)', dimensions: '12mm', measurementUnit: 'unit', price: 0, stockQuantity: 100, isAvailable: true, imageUrl: '/images/jelly-12mm.jpg' },
+      { id: 'var-jelly-20-unit', productId: 'prod-jelly', name: '20mm Aggregate (Per Unit)', dimensions: '20mm', measurementUnit: 'unit', price: 0, stockQuantity: 150, isAvailable: true, imageUrl: '/images/jelly.jpg' },
+      { id: 'var-jelly-40-unit', productId: 'prod-jelly', name: '40mm Aggregate (Per Unit)', dimensions: '40mm', measurementUnit: 'unit', price: 0, stockQuantity: 120, isAvailable: true, imageUrl: '/images/jelly-40mm.jpg' },
+      { id: 'var-jelly-20-tonne', productId: 'prod-jelly', name: '20mm Aggregate (Per Tonne)', dimensions: '20mm', measurementUnit: 'tonne', price: 0, stockQuantity: 200, isAvailable: true, imageUrl: '/images/jelly.jpg' },
     ],
   },
   {
@@ -342,10 +353,10 @@ export const INITIAL_PRODUCTS: Product[] = [
     specifications: {
       Grade: 'Fe 500D / Fe 550D',
       'Standard Length': '12 meters (40 ft)',
-      Diameters: '8mm, 10mm, 12mm, 16mm, 20mm',
+      Diameters: '6mm, 8mm, 10mm, 12mm, 16mm, 20mm',
       'Pricing Unit': 'Per kg / Per tonne',
     },
-    dimensions: '8mm – 20mm',
+    dimensions: '6mm – 20mm',
     measurementUnit: 'kg',
     basePrice: 0,
     stockQuantity: 15000,
@@ -356,10 +367,13 @@ export const INITIAL_PRODUCTS: Product[] = [
       { id: 'img-steel-1', productId: 'prod-steel', imageUrl: '/images/steel.jpg', altText: 'TMT Steel Reinforcement Bars', sortOrder: 1 },
     ],
     variants: [
-      { id: 'var-steel-8mm', productId: 'prod-steel', name: '8mm TMT Bar (Per kg)', dimensions: '8mm x 12m', measurementUnit: 'kg', price: 0, stockQuantity: 5000, isAvailable: true },
-      { id: 'var-steel-10mm', productId: 'prod-steel', name: '10mm TMT Bar (Per kg)', dimensions: '10mm x 12m', measurementUnit: 'kg', price: 0, stockQuantity: 5000, isAvailable: true },
-      { id: 'var-steel-12mm', productId: 'prod-steel', name: '12mm TMT Bar (Per kg)', dimensions: '12mm x 12m', measurementUnit: 'kg', price: 0, stockQuantity: 5000, isAvailable: true },
-      { id: 'var-steel-tonne', productId: 'prod-steel', name: 'Bulk Structural Bundle (Per Tonne)', dimensions: 'Mixed / Specified', measurementUnit: 'tonne', price: 0, stockQuantity: 25, isAvailable: true },
+      { id: 'var-steel-6mm', productId: 'prod-steel', name: '6mm TMT Bar (Per kg)', dimensions: '6mm x 12m', measurementUnit: 'kg', price: 0, stockQuantity: 4000, isAvailable: true, imageUrl: '/images/steel-6mm.jpg' },
+      { id: 'var-steel-8mm', productId: 'prod-steel', name: '8mm TMT Bar (Per kg)', dimensions: '8mm x 12m', measurementUnit: 'kg', price: 0, stockQuantity: 5000, isAvailable: true, imageUrl: '/images/steel-6mm.jpg' },
+      { id: 'var-steel-10mm', productId: 'prod-steel', name: '10mm TMT Bar (Per kg)', dimensions: '10mm x 12m', measurementUnit: 'kg', price: 0, stockQuantity: 5000, isAvailable: true, imageUrl: '/images/steel.jpg' },
+      { id: 'var-steel-12mm', productId: 'prod-steel', name: '12mm TMT Bar (Per kg)', dimensions: '12mm x 12m', measurementUnit: 'kg', price: 0, stockQuantity: 5000, isAvailable: true, imageUrl: '/images/steel.jpg' },
+      { id: 'var-steel-16mm', productId: 'prod-steel', name: '16mm TMT Bar (Per kg)', dimensions: '16mm x 12m', measurementUnit: 'kg', price: 0, stockQuantity: 4000, isAvailable: true, imageUrl: '/images/steel-16mm.jpg' },
+      { id: 'var-steel-20mm', productId: 'prod-steel', name: '20mm TMT Bar (Per kg)', dimensions: '20mm x 12m', measurementUnit: 'kg', price: 0, stockQuantity: 4000, isAvailable: true, imageUrl: '/images/steel-20mm.jpg' },
+      { id: 'var-steel-tonne', productId: 'prod-steel', name: 'Bulk Structural Bundle (Per Tonne)', dimensions: 'Mixed / Specified', measurementUnit: 'tonne', price: 0, stockQuantity: 25, isAvailable: true, imageUrl: '/images/steel.jpg' },
     ],
   },
   {
@@ -388,9 +402,9 @@ export const INITIAL_PRODUCTS: Product[] = [
       { id: 'img-solid-1', productId: 'prod-solid-blocks', imageUrl: '/images/solid-blocks.jpg', altText: 'Solid Concrete Blocks', sortOrder: 1 },
     ],
     variants: [
-      { id: 'var-solid-4', productId: 'prod-solid-blocks', name: '4 Inch Solid Block (400 x 100 x 200 mm)', dimensions: '400 x 100 x 200 mm', measurementUnit: 'block', price: 0, stockQuantity: 4000, isAvailable: true },
-      { id: 'var-solid-6', productId: 'prod-solid-blocks', name: '6 Inch Solid Block (400 x 150 x 200 mm)', dimensions: '400 x 150 x 200 mm', measurementUnit: 'block', price: 0, stockQuantity: 5000, isAvailable: true },
-      { id: 'var-solid-8', productId: 'prod-solid-blocks', name: '8 Inch Solid Block (400 x 200 x 200 mm)', dimensions: '400 x 200 x 200 mm', measurementUnit: 'block', price: 0, stockQuantity: 3000, isAvailable: true },
+      { id: 'var-solid-4', productId: 'prod-solid-blocks', name: '4 Inch Solid Block (400 x 100 x 200 mm)', dimensions: '400 x 100 x 200 mm', measurementUnit: 'block', price: 0, stockQuantity: 4000, isAvailable: true, imageUrl: '/images/solid-blocks.jpg' },
+      { id: 'var-solid-6', productId: 'prod-solid-blocks', name: '6 Inch Solid Block (400 x 150 x 200 mm)', dimensions: '400 x 150 x 200 mm', measurementUnit: 'block', price: 0, stockQuantity: 5000, isAvailable: true, imageUrl: '/images/solid-blocks.jpg' },
+      { id: 'var-solid-8', productId: 'prod-solid-blocks', name: '8 Inch Solid Block (400 x 200 x 200 mm)', dimensions: '400 x 200 x 200 mm', measurementUnit: 'block', price: 0, stockQuantity: 3000, isAvailable: true, imageUrl: '/images/solid-block-8in.jpg' },
     ],
   },
   {
@@ -404,7 +418,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Eco-friendly, lightweight autoclaved aerated concrete blocks offering faster masonry construction, lower mortar consumption, thermal insulation, and acoustic dampening.',
     specifications: {
       'Standard Face': '600 mm x 200 mm',
-      Thicknesses: '100mm (4"), 150mm (6"), 200mm (8")',
+      Thicknesses: '100mm (4"), 150mm (6"), 200mm (8"), 225mm (9")',
       'Key Benefit': 'Lightweight & Thermally Insulating',
       Unit: 'Per Block',
     },
@@ -419,9 +433,10 @@ export const INITIAL_PRODUCTS: Product[] = [
       { id: 'img-aac-1', productId: 'prod-aac-blocks', imageUrl: '/images/aac-blocks.jpg', altText: 'AAC Lightweight Blocks', sortOrder: 1 },
     ],
     variants: [
-      { id: 'var-aac-4', productId: 'prod-aac-blocks', name: '4 Inch AAC Block (600 x 100 x 200 mm)', dimensions: '600 x 100 x 200 mm', measurementUnit: 'block', price: 0, stockQuantity: 3000, isAvailable: true },
-      { id: 'var-aac-6', productId: 'prod-aac-blocks', name: '6 Inch AAC Block (600 x 150 x 200 mm)', dimensions: '600 x 150 x 200 mm', measurementUnit: 'block', price: 0, stockQuantity: 3000, isAvailable: true },
-      { id: 'var-aac-8', productId: 'prod-aac-blocks', name: '8 Inch AAC Block (600 x 200 x 200 mm)', dimensions: '600 x 200 x 200 mm', measurementUnit: 'block', price: 0, stockQuantity: 2000, isAvailable: true },
+      { id: 'var-aac-4', productId: 'prod-aac-blocks', name: '4 Inch AAC Block (600 x 100 x 200 mm)', dimensions: '600 x 100 x 200 mm', measurementUnit: 'block', price: 0, stockQuantity: 3000, isAvailable: true, imageUrl: '/images/aac-block-4in.jpg' },
+      { id: 'var-aac-6', productId: 'prod-aac-blocks', name: '6 Inch AAC Block (600 x 150 x 200 mm)', dimensions: '600 x 150 x 200 mm', measurementUnit: 'block', price: 0, stockQuantity: 3000, isAvailable: true, imageUrl: '/images/aac-blocks.jpg' },
+      { id: 'var-aac-8', productId: 'prod-aac-blocks', name: '8 Inch AAC Block (600 x 200 x 200 mm)', dimensions: '600 x 200 x 200 mm', measurementUnit: 'block', price: 0, stockQuantity: 2000, isAvailable: true, imageUrl: '/images/aac-block-8in.jpg' },
+      { id: 'var-aac-9', productId: 'prod-aac-blocks', name: '9 Inch AAC Block (600 x 225 x 200 mm)', dimensions: '600 x 225 x 200 mm', measurementUnit: 'block', price: 0, stockQuantity: 2000, isAvailable: true, imageUrl: '/images/aac-block-9in.jpg' },
     ],
   },
   {
@@ -509,9 +524,9 @@ export const INITIAL_PRODUCTS: Product[] = [
       { id: 'img-slab-1', productId: 'prod-compound-slabs', imageUrl: '/images/compound-slabs.jpg', altText: 'Precast Compound Wall Slabs', sortOrder: 1 },
     ],
     variants: [
-      { id: 'var-slab-6ft', productId: 'prod-compound-slabs', name: '6 ft x 1 ft Precast Slab', dimensions: '6 ft x 1 ft x 50 mm', measurementUnit: 'slab', price: 0, stockQuantity: 1200, isAvailable: true },
-      { id: 'var-slab-7ft', productId: 'prod-compound-slabs', name: '7 ft x 1 ft Precast Slab', dimensions: '7 ft x 1 ft x 50 mm', measurementUnit: 'slab', price: 0, stockQuantity: 800, isAvailable: true },
-      { id: 'var-pillar-8ft', productId: 'prod-compound-slabs', name: 'Grooved RCC Pillar Post (8 ft)', dimensions: '8 ft x 6 in x 6 in', measurementUnit: 'post', price: 0, stockQuantity: 400, isAvailable: true },
+      { id: 'var-slab-6ft', productId: 'prod-compound-slabs', name: '6 ft x 1 ft Precast Slab', dimensions: '6 ft x 1 ft x 50 mm', measurementUnit: 'slab', price: 0, stockQuantity: 1200, isAvailable: true, imageUrl: '/images/compound-slabs.jpg' },
+      { id: 'var-slab-7ft', productId: 'prod-compound-slabs', name: '7 ft x 1 ft Precast Slab', dimensions: '7 ft x 1 ft x 50 mm', measurementUnit: 'slab', price: 0, stockQuantity: 800, isAvailable: true, imageUrl: '/images/compound-slabs.jpg' },
+      { id: 'var-pillar-8ft', productId: 'prod-compound-slabs', name: 'Grooved RCC Pillar Post (8 ft)', dimensions: '8 ft x 6 in x 6 in', measurementUnit: 'post', price: 0, stockQuantity: 400, isAvailable: true, imageUrl: '/images/compound-post.jpg' },
     ],
   },
   {
@@ -526,7 +541,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     specifications: {
       Construction: 'Reinforced Cement Concrete',
       'Ring Height': '1 ft (300 mm) standard',
-      Diameters: '2 ft, 3 ft, 4 ft, 5 ft',
+      Diameters: '2 ft, 2.5 ft, 3 ft, 4 ft',
       Unit: 'Per Ring',
     },
     dimensions: '3 ft Dia x 1 ft Height',
@@ -540,10 +555,37 @@ export const INITIAL_PRODUCTS: Product[] = [
       { id: 'img-rcc-1', productId: 'prod-rcc-rings', imageUrl: '/images/rcc-rings.jpg', altText: 'Precast RCC Rings', sortOrder: 1 },
     ],
     variants: [
-      { id: 'var-rcc-2ft', productId: 'prod-rcc-rings', name: '2 ft Diameter RCC Ring', dimensions: '2 ft Dia x 1 ft H', measurementUnit: 'ring', price: 0, stockQuantity: 150, isAvailable: true },
-      { id: 'var-rcc-3ft', productId: 'prod-rcc-rings', name: '3 ft Diameter RCC Ring', dimensions: '3 ft Dia x 1 ft H', measurementUnit: 'ring', price: 0, stockQuantity: 150, isAvailable: true },
-      { id: 'var-rcc-4ft', productId: 'prod-rcc-rings', name: '4 ft Diameter RCC Ring', dimensions: '4 ft Dia x 1 ft H', measurementUnit: 'ring', price: 0, stockQuantity: 120, isAvailable: true },
-      { id: 'var-rcc-5ft', productId: 'prod-rcc-rings', name: '5 ft Diameter RCC Ring', dimensions: '5 ft Dia x 1 ft H', measurementUnit: 'ring', price: 0, stockQuantity: 80, isAvailable: true },
+      { id: 'var-rcc-2ft', productId: 'prod-rcc-rings', name: '2 ft Diameter RCC Ring', dimensions: '2 ft Dia x 1 ft H', measurementUnit: 'ring', price: 0, stockQuantity: 150, isAvailable: true, imageUrl: '/images/rcc-ring-2ft.jpg' },
+      { id: 'var-rcc-2-5ft', productId: 'prod-rcc-rings', name: '2.5 ft Diameter RCC Ring', dimensions: '2.5 ft Dia x 1 ft H', measurementUnit: 'ring', price: 0, stockQuantity: 120, isAvailable: true, imageUrl: '/images/rcc-ring-2ft.jpg' },
+      { id: 'var-rcc-3ft', productId: 'prod-rcc-rings', name: '3 ft Diameter RCC Ring', dimensions: '3 ft Dia x 1 ft H', measurementUnit: 'ring', price: 0, stockQuantity: 150, isAvailable: true, imageUrl: '/images/rcc-rings.jpg' },
+      { id: 'var-rcc-4ft', productId: 'prod-rcc-rings', name: '4 ft Diameter RCC Ring', dimensions: '4 ft Dia x 1 ft H', measurementUnit: 'ring', price: 0, stockQuantity: 120, isAvailable: true, imageUrl: '/images/rcc-ring-4ft.jpg' },
     ],
+  },
+  {
+    id: 'prod-exhaust-fan',
+    categoryId: 'cat-exhaust-fan',
+    categorySlug: 'exhaust-fan',
+    name: 'Exhaust Fan (Precast Concrete)',
+    slug: 'exhaust-fan',
+    shortDescription: 'Durable precast concrete exhaust fan housing for residential and commercial ventilation.',
+    description:
+      'Ready-to-install precast concrete exhaust fan unit designed for kitchen, bathroom, utility, and industrial wall ventilation openings. Built with clean concrete finish for long-lasting weather resistance.',
+    specifications: {
+      Material: 'Precast Concrete',
+      Application: 'Wall Ventilation & Exhaust Openings',
+      Unit: 'Per Piece',
+    },
+    dimensions: 'Standard',
+    measurementUnit: 'piece',
+    basePrice: 0,
+    stockQuantity: 200,
+    minOrderQty: 1,
+    isAvailable: true,
+    isFeatured: false,
+    images: [
+      { id: 'img-exhaust-1', productId: 'prod-exhaust-fan', imageUrl: '/images/exhaust-fan-1.jpg', altText: 'Precast Concrete Exhaust Fan Front View', sortOrder: 1 },
+      { id: 'img-exhaust-2', productId: 'prod-exhaust-fan', imageUrl: '/images/exhaust-fan-2.jpg', altText: 'Precast Concrete Exhaust Fan Stock', sortOrder: 2 },
+    ],
+    variants: [],
   },
 ];

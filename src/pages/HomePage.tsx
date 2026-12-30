@@ -156,7 +156,7 @@ export const HomePage: React.FC = () => {
         {/* Floating Glassmorphic Quick-Stat Card (positioned clear of WhatsApp button) */}
         <div className="hidden lg:flex items-center gap-4 absolute top-8 right-8 z-20 bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-card rounded-xl px-5 py-3.5">
           <div className="w-10 h-10 rounded-lg bg-brand-yellow text-brand-navy font-display font-extrabold text-lg flex items-center justify-center shadow-sm">
-            9+
+            10+
           </div>
           <div>
             <div className="text-xs font-extrabold uppercase tracking-wide text-brand-navy">

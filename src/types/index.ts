@@ -46,6 +46,7 @@ export interface ProductVariant {
   price: number;
   stockQuantity: number;
   isAvailable: boolean;
+  imageUrl?: string;
 }
 
 export interface ProductImage {

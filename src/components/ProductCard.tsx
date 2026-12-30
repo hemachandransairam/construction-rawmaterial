@@ -22,7 +22,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     product.variants.find((v) => v.id === selectedVariantId) || defaultVariant;
   const price = activeVariant ? activeVariant.price : product.basePrice;
   const unit = activeVariant ? activeVariant.measurementUnit : product.measurementUnit;
-  const image = product.images[0]?.imageUrl || '/images/solid-blocks.jpg';
+  const image = activeVariant?.imageUrl || product.images[0]?.imageUrl || '/images/solid-blocks.jpg';
 
   const handleAdd = (e: React.MouseEvent) => {
     e.preventDefault();

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail, MessageCircle, Boxes, ExternalLink, FileText } from 'lucide-react';
+import { MapPin, Phone, Mail, MessageCircle, ExternalLink } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 
 export const Footer: React.FC = () => {
@@ -14,9 +14,11 @@ export const Footer: React.FC = () => {
           {/* Brand & Tagline */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-brand-blue flex items-center justify-center">
-                <Boxes className="w-6 h-6 text-brand-yellow" />
-              </div>
+              <img
+                src="/images/logo.png"
+                alt={`${companySettings.name} Logo`}
+                className="w-11 h-11 object-contain rounded-lg bg-white p-1 shrink-0"
+              />
               <div>
                 <div className="font-display font-bold text-xl">{companySettings.name}</div>
                 <div className="text-xs text-brand-yellow font-medium">
@@ -28,10 +30,6 @@ export const Footer: React.FC = () => {
               {companySettings.fullName} — {companySettings.brandStatement}. Supplying quality
               construction materials for residential, commercial, and infrastructure projects.
             </p>
-            <div className="flex items-center gap-2 text-xs text-slate-300 bg-white/5 px-3 py-2 rounded-xl border border-white/10">
-              <FileText className="w-4 h-4 text-brand-yellow shrink-0" />
-              <span>GSTIN: {companySettings.gstNumber}</span>
-            </div>
             <div className="flex items-center gap-3 pt-1">
               <a
                 href={whatsappUrl}
