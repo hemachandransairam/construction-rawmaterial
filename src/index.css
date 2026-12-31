@@ -6,6 +6,18 @@
   html {
     scroll-behavior: smooth;
     font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+    cursor: url('/images/trowel-cursor.png') 3 3, auto;
+  }
+
+  a,
+  button,
+  select,
+  summary,
+  [role='button'],
+  input[type='range'],
+  input[type='checkbox'],
+  input[type='radio'] {
+    cursor: url('/images/trowel-cursor.png') 3 3, pointer;
   }
 
   h1, h2, h3, h4, h5, h6 {

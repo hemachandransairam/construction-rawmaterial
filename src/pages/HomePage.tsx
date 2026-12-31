@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import {
   ArrowRight,
   ShieldCheck,
@@ -35,6 +35,12 @@ export const HomePage: React.FC = () => {
   const [slideIdx, setSlideIdx] = useState(0);
   const [mfgStage, setMfgStage] = useState(0);
   const [projectFilter, setProjectFilter] = useState<string>('All');
+  const [blueprintType, setBlueprintType] = useState<
+    'house' | 'commercial' | 'compound' | 'drainage'
+  >('house');
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 24, restDelta: 0.001 });
 
   // Interactive Mini-Calculator state
   const [quickLen, setQuickLen] = useState(20);
@@ -133,8 +139,40 @@ export const HomePage: React.FC = () => {
 
   const whatsappUrl = `https://wa.me/${companySettings.whatsapp.replace(/\D/g, '')}`;
 
+  const blueprintMap = {
+    house: [
+      { stage: 'Foundation & RCC', items: 'Cement, 20mm Jelly, M-Sand, TMT Steel', slug: 'cement' },
+      { stage: 'Load & Partition Walls', items: 'Solid Blocks (4"/6"/8") or AAC Blocks', slug: 'solid-concrete-blocks' },
+      { stage: 'Plastering & Finish', items: 'Fine B-Sand, PPC Cement', slug: 'b-sand' },
+      { stage: 'Ventilation & Utility', items: 'Precast Exhaust Fan, RCC Rings', slug: 'exhaust-fan' },
+    ],
+    commercial: [
+      { stage: 'Structural Frame', items: 'TMT Steel (12mm–20mm), OPC 53 Cement', slug: 'steel' },
+      { stage: 'Lightweight Walls', items: 'AAC Blocks (6"/8"/9") for lower dead load', slug: 'aac-blocks' },
+      { stage: 'Concrete Mixing', items: 'M-Sand & Graded 20mm / 12mm Jelly', slug: 'm-sand' },
+      { stage: 'Site Drainage', items: 'RCC Rings & 40mm Sub-base Jelly', slug: 'rcc-rings' },
+    ],
+    compound: [
+      { stage: 'Perimeter Panels', items: 'Precast Compound Wall Slabs (6ft / 7ft)', slug: 'compound-wall-slabs' },
+      { stage: 'Support Pillars', items: 'Grooved RCC Pillar Posts (8ft)', slug: 'compound-wall-slabs' },
+      { stage: 'Masonry Base', items: '8 Inch Solid Concrete Blocks', slug: 'solid-concrete-blocks' },
+      { stage: 'Post Grouting', items: 'Cement, M-Sand & 6mm / 12mm Jelly', slug: 'jelly-grey-aggregate' },
+    ],
+    drainage: [
+      { stage: 'Well & Septic Chambers', items: 'RCC Rings (2 ft, 2.5 ft, 3 ft, 4 ft)', slug: 'rcc-rings' },
+      { stage: 'Filter Bed', items: '40mm & 20mm Grey Granite Jelly', slug: 'jelly-grey-aggregate' },
+      { stage: 'Joint Sealing', items: 'Cement & Fine Plastering B-Sand', slug: 'b-sand' },
+      { stage: 'Air & Vent Ducts', items: 'Precast Concrete Exhaust Fan Units', slug: 'exhaust-fan' },
+    ],
+  };
+
   return (
     <div className="bg-white overflow-x-hidden">
+      {/* Live Scroll Progress Indicator */}
+      <motion.div
+        style={{ scaleX }}
+        className="fixed top-0 left-0 right-0 h-1 bg-brand-yellow origin-left z-[60]"
+      />
       {/* SECTION 2: BRIGHT SPLIT-FADE HERO BANNER WITH FLOATING GLASS CARD */}
       <section className="relative bg-white overflow-hidden lg:h-[540px] lg:flex lg:items-center">
         {/* Right-side visual with standard inline WebkitMaskImage + maskImage for 100% browser support */}
@@ -262,6 +300,33 @@ export const HomePage: React.FC = () => {
           ))}
         </div>
       </section>
+
+      {/* LIVE ARCHITECTURAL MATERIAL TICKER */}
+      <div className="mt-8 bg-brand-navy text-white py-2.5 border-y border-brand-blue-dark overflow-hidden">
+        <div className="animate-marquee flex items-center gap-8 font-display font-bold text-xs tracking-widest uppercase">
+          {[
+            'CEMENT',
+            'JELLY (6MM • 12MM • 20MM • 40MM)',
+            'TMT STEEL (6MM – 20MM)',
+            'SOLID CONCRETE BLOCKS',
+            'AAC BLOCKS (4" – 9")',
+            'M-SAND',
+            'B-SAND',
+            'COMPOUND WALL SLABS',
+            'RCC RINGS (2FT – 4FT)',
+            'EXHAUST FAN',
+            'CEMENT',
+            'JELLY (6MM • 12MM • 20MM • 40MM)',
+            'TMT STEEL (6MM – 20MM)',
+            'SOLID CONCRETE BLOCKS',
+          ].map((label, idx) => (
+            <span key={idx} className="flex items-center gap-8 shrink-0">
+              <span>{label}</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-brand-yellow" />
+            </span>
+          ))}
+        </div>
+      </div>
 
       {/* SECTION 4: MINIMAL SHOP BY CATEGORY GRID */}
       <section className="py-12 bg-brand-surface">
@@ -487,31 +552,71 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 7: WHY CHOOSE US */}
+      {/* SECTION 7: INTERACTIVE PROJECT MATERIAL BLUEPRINT */}
       <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-xs font-bold uppercase tracking-widest text-brand-blue">
-            Why Choose Us
-          </span>
-          <h2 className="font-display font-extrabold text-3xl text-brand-navy mt-2">
-            Built for Builders, Engineers &amp; Homeowners
-          </h2>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-blue">
+              Interactive Project Blueprint
+            </span>
+            <h2 className="font-display font-extrabold text-3xl text-brand-navy mt-1">
+              Select Your Project Type
+            </h2>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {[
+              { id: 'house', label: 'Individual House' },
+              { id: 'commercial', label: 'Commercial Build' },
+              { id: 'compound', label: 'Compound Wall' },
+              { id: 'drainage', label: 'Drainage & Well' },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setBlueprintType(tab.id as typeof blueprintType)}
+                className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
+                  blueprintType === tab.id
+                    ? 'bg-brand-blue text-white shadow'
+                    : 'bg-brand-surface text-brand-navy border border-slate-200 hover:border-brand-blue'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {whyChoosePoints.map((pt, i) => (
-            <div
-              key={pt.title}
-              className="p-5 rounded-xl bg-brand-surface border border-slate-200 hover:border-brand-blue transition"
-            >
-              <div className="text-xl font-display font-extrabold text-brand-blue/30 mb-1">
-                0{i + 1}
-              </div>
-              <h3 className="font-display font-bold text-base text-brand-navy">{pt.title}</h3>
-              <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">{pt.desc}</p>
-            </div>
-          ))}
-        </div>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={blueprintType}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.25 }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+          >
+            {blueprintMap[blueprintType].map((step, i) => (
+              <Link
+                key={step.stage}
+                to={`/shop/${step.slug}`}
+                className="group p-5 rounded-2xl bg-brand-surface border border-slate-200 hover:border-brand-blue hover:bg-white hover:shadow-card transition flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-xs font-display font-extrabold px-2.5 py-1 rounded-lg bg-brand-yellow/30 text-brand-navy">
+                      Stage 0{i + 1}
+                    </span>
+                    <ArrowRight className="w-4 h-4 text-brand-blue opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition" />
+                  </div>
+                  <h3 className="font-display font-bold text-base text-brand-navy">{step.stage}</h3>
+                  <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">{step.items}</p>
+                </div>
+                <span className="mt-4 text-[11px] font-bold text-brand-blue uppercase tracking-wider">
+                  Shop Stage Materials &rarr;
+                </span>
+              </Link>
+            ))}
+          </motion.div>
+        </AnimatePresence>
       </section>
 
       {/* SECTION 8: PROJECTS & APPLICATIONS */}

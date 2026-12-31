@@ -115,7 +115,7 @@ interface StoreContextValue {
 const StoreContext = createContext<StoreContextValue | undefined>(undefined);
 
 const LS_KEYS = {
-  PRODUCTS: 'sm_products_v7',
+  PRODUCTS: 'sm_products_v8',
   CATEGORIES: 'sm_categories_v4',
   CART: 'sm_cart_v2',
   ORDERS: 'sm_orders_v2',

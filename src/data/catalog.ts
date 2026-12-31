@@ -565,7 +565,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     id: 'prod-exhaust-fan',
     categoryId: 'cat-exhaust-fan',
     categorySlug: 'exhaust-fan',
-    name: 'Exhaust Fan (Precast Concrete)',
+    name: 'Precast Exhaust Fan',
     slug: 'exhaust-fan',
     shortDescription: 'Durable precast concrete exhaust fan housing for residential and commercial ventilation.',
     description:
