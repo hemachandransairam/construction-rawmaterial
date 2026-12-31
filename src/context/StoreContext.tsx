@@ -121,7 +121,7 @@ const LS_KEYS = {
   ORDERS: 'sm_orders_v2',
   QUOTES: 'sm_quotes_v2',
   DELIVERY: 'sm_delivery_v2',
-  SETTINGS: 'sm_settings_v5',
+  SETTINGS: 'sm_settings_v6',
   SLIDES: 'sm_slides_v3',
   PROJECTS: 'sm_projects_v3',
   RESOURCES: 'sm_resources_v2',

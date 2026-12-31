@@ -13,7 +13,7 @@ insert into public.site_settings (key, value) values
     "phone": "+91 8072599605",
     "secondaryPhone": "63812 62130",
     "whatsapp": "918072599605",
-    "email": "contact@sakthimurugan.com",
+    "email": "Sakthimurugantrades369@gmail.com",
     "address": "397/9 PIMS Road, Ganapathichettikulam, Kizhputhupattu",
     "gstNumber": "33DNXPN6550D1ZN",
     "city": "Puducherry / Tamil Nadu, India",

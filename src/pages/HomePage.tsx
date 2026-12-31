@@ -20,6 +20,7 @@ import {
   Send,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { Interactive3DBlock } from '../components/Interactive3DBlock';
 
 export const HomePage: React.FC = () => {
   const {
@@ -274,10 +275,15 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5">
-            {products.map((product) => (
-              <div
+            {products.map((product, idx) => (
+              <motion.div
                 key={product.id}
-                className="group bg-white rounded-lg border border-slate-200/90 p-2.5 shadow-sm hover:shadow-card hover:border-brand-blue/50 hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.35, delay: idx * 0.04 }}
+                whileHover={{ y: -4 }}
+                className="group bg-white rounded-lg border border-slate-200/90 p-2.5 shadow-sm hover:shadow-card hover:border-brand-blue/60 transition-all duration-200 flex flex-col justify-between"
               >
                 <Link
                   to={`/products/${product.slug}`}
@@ -310,8 +316,13 @@ export const HomePage: React.FC = () => {
                     View Products <ArrowRight className="w-3 h-3 text-brand-yellow" />
                   </Link>
                 </div>
-              </div>
+              </motion.div>
             ))}
+          </div>
+
+          {/* INTERACTIVE 3D BLOCK EXPLORER */}
+          <div className="mt-10">
+            <Interactive3DBlock />
           </div>
 
           {/* EXPERT BANNER STRIP (Matching reference bottom banner) */}
